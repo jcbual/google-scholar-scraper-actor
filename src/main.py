@@ -200,7 +200,7 @@ async def fetch_page(
     url = set_page_offset(source.url, page_offset)
     proxy_info = (
         await proxy_configuration.new_proxy_info(
-            session_id=f"gs-{page_offset}-{attempt}-{random.randrange(1_000_000)}"
+            session_id=f"gs_{page_offset}_{attempt}_{random.randrange(1_000_000)}"
         )
         if proxy_configuration
         else None

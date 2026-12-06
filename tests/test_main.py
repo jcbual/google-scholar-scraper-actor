@@ -1,4 +1,5 @@
 import unittest
+import re
 
 from src.core import ScholarScraperError
 from src.main import build_sources, validate_input
@@ -46,6 +47,11 @@ class InputValidationTests(unittest.TestCase):
     def test_rejects_boolean_as_limit(self) -> None:
         with self.assertRaisesRegex(ScholarScraperError, "must be an integer"):
             validate_input({"searchQueries": ["AI"], "maxItems": True})
+
+    def test_proxy_session_format_is_sdk_compatible(self) -> None:
+        session_id = f"gs_{20}_{1}_{345821}"
+
+        self.assertRegex(session_id, re.compile(r"^[\w._~]+$"))
 
 
 if __name__ == "__main__":

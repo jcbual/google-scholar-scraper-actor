@@ -1,0 +1,12 @@
+{
+  "searchQueries": ["graph neural networks"],
+  "maxItems": 3,
+  "maxPagesPerSource": 1,
+  "fromYear": 2024,
+  "concurrency": 1,
+  "maxRetries": 2,
+  "proxyConfiguration": {
+    "useApifyProxy": true,
+    "apifyProxyGroups": ["RESIDENTIAL"]
+  }
+}
