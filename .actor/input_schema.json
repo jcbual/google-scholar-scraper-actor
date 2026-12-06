@@ -47,6 +47,7 @@
     "maxPagesPerSource": {
       "title": "Maximum pages per source",
       "type": "integer",
+      "description": "Maximum number of result pages to visit for each query, profile, or custom URL.",
       "default": 10,
       "minimum": 1,
       "maximum": 100
@@ -54,6 +55,7 @@
     "fromYear": {
       "title": "From year",
       "type": "integer",
+      "description": "Optional earliest publication year to include in generated searches.",
       "minimum": 1800,
       "maximum": 2200,
       "nullable": true
@@ -61,6 +63,7 @@
     "toYear": {
       "title": "To year",
       "type": "integer",
+      "description": "Optional latest publication year to include in generated searches.",
       "minimum": 1800,
       "maximum": 2200,
       "nullable": true
@@ -68,6 +71,7 @@
     "sortBy": {
       "title": "Sort results by",
       "type": "string",
+      "description": "Choose whether Scholar ranks generated searches by relevance or recent publication date.",
       "enum": ["relevance", "date"],
       "editor": "select",
       "default": "relevance"
@@ -75,6 +79,7 @@
     "documentType": {
       "title": "Document type",
       "type": "string",
+      "description": "Optionally restrict generated searches to PDF or HTML documents.",
       "enum": ["any", "pdf", "html"],
       "enumTitles": ["Any document", "PDF", "HTML"],
       "editor": "select",
@@ -83,12 +88,14 @@
     "reviewsOnly": {
       "title": "Review articles only",
       "type": "boolean",
+      "description": "Apply Google Scholar's review-article filter to generated searches.",
       "editor": "checkbox",
       "default": false
     },
     "includePatents": {
       "title": "Include patents",
       "type": "boolean",
+      "description": "Include patent results instead of limiting searches to ordinary scholarly documents.",
       "editor": "checkbox",
       "default": false
     },
@@ -128,6 +135,7 @@
     "maxRetries": {
       "title": "Retries per page",
       "type": "integer",
+      "description": "Maximum rotating-proxy retries after a blocked or failed page request.",
       "default": 4,
       "minimum": 0,
       "maximum": 10
@@ -135,6 +143,7 @@
     "requestTimeoutSeconds": {
       "title": "Request timeout",
       "type": "integer",
+      "description": "Maximum time in seconds allowed for an individual Scholar page request.",
       "default": 30,
       "minimum": 5,
       "maximum": 120
