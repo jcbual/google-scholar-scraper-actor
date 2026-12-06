@@ -1,0 +1,143 @@
+{
+  "title": "Google Scholar Scraper input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchQueries": {
+      "sectionCaption": "Searches",
+      "sectionDescription": "Search several topics in one run. Legacy single-query keyword input is also accepted through the API.",
+      "title": "Search queries",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Google Scholar search phrases, titles, DOI values, or advanced Scholar queries.",
+      "items": {"type": "string"},
+      "uniqueItems": true,
+      "prefill": ["large language models", "retrieval augmented generation"]
+    },
+    "profileUrls": {
+      "sectionCaption": "Authors and custom URLs",
+      "title": "Google Scholar profile URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Public Google Scholar author-profile URLs. Publications and author metrics are included.",
+      "items": {
+        "type": "string",
+        "pattern": "^https://scholar\\.google\\.com/citations\\?"
+      }
+    },
+    "startUrls": {
+      "title": "Custom Scholar URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Advanced Scholar search, cited-by, related-article, or profile URLs to crawl.",
+      "items": {
+        "type": "string",
+        "pattern": "^https://scholar\\.google\\.com/"
+      }
+    },
+    "maxItems": {
+      "sectionCaption": "Scope and filters",
+      "title": "Maximum publications",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000,
+      "description": "Global limit across all queries and profiles."
+    },
+    "maxPagesPerSource": {
+      "title": "Maximum pages per source",
+      "type": "integer",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "fromYear": {
+      "title": "From year",
+      "type": "integer",
+      "minimum": 1800,
+      "maximum": 2200,
+      "nullable": true
+    },
+    "toYear": {
+      "title": "To year",
+      "type": "integer",
+      "minimum": 1800,
+      "maximum": 2200,
+      "nullable": true
+    },
+    "sortBy": {
+      "title": "Sort results by",
+      "type": "string",
+      "enum": ["relevance", "date"],
+      "editor": "select",
+      "default": "relevance"
+    },
+    "documentType": {
+      "title": "Document type",
+      "type": "string",
+      "enum": ["any", "pdf", "html"],
+      "enumTitles": ["Any document", "PDF", "HTML"],
+      "editor": "select",
+      "default": "any"
+    },
+    "reviewsOnly": {
+      "title": "Review articles only",
+      "type": "boolean",
+      "editor": "checkbox",
+      "default": false
+    },
+    "includePatents": {
+      "title": "Include patents",
+      "type": "boolean",
+      "editor": "checkbox",
+      "default": false
+    },
+    "deduplicate": {
+      "title": "Deduplicate publications",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Remove repeat publications across all searches by Scholar cluster ID, result ID, or normalized identity.",
+      "default": true
+    },
+    "language": {
+      "title": "Interface language",
+      "type": "string",
+      "editor": "textfield",
+      "default": "en",
+      "description": "Google Scholar language code, such as en, de, es, or fr."
+    },
+    "proxyConfiguration": {
+      "sectionCaption": "Reliability",
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Apify Proxy is strongly recommended because Google Scholar rate-limits repeated requests.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": ["RESIDENTIAL"]
+      }
+    },
+    "concurrency": {
+      "title": "Concurrent sources",
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Parallel searches. Lower values are more polite and generally more reliable."
+    },
+    "maxRetries": {
+      "title": "Retries per page",
+      "type": "integer",
+      "default": 4,
+      "minimum": 0,
+      "maximum": 10
+    },
+    "requestTimeoutSeconds": {
+      "title": "Request timeout",
+      "type": "integer",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 120
+    }
+  }
+}

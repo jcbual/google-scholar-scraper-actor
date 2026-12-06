@@ -1,0 +1,15 @@
+{
+  "searchQueries": [
+    "large language models",
+    "retrieval augmented generation"
+  ],
+  "fromYear": 2023,
+  "maxItems": 50,
+  "sortBy": "relevance",
+  "documentType": "any",
+  "deduplicate": true,
+  "proxyConfiguration": {
+    "useApifyProxy": true,
+    "apifyProxyGroups": ["RESIDENTIAL"]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "title": "Google Scholar publications",
+    "type": "object",
+    "properties": {
+      "publication_id": {"type": "string", "description": "Stable publication identifier."},
+      "type": {"type": "string"},
+      "title": {"type": "string"},
+      "url": {"type": ["string", "null"]},
+      "document_url": {"type": ["string", "null"]},
+      "document_type": {"type": "string"},
+      "authors": {"type": "array", "items": {"type": "string"}},
+      "publication": {"type": ["string", "null"]},
+      "year": {"type": ["integer", "null"]},
+      "snippet": {"type": "string"},
+      "cited_by_count": {"type": "integer"},
+      "cited_by_url": {"type": ["string", "null"]},
+      "versions_count": {"type": "integer"},
+      "versions_url": {"type": ["string", "null"]},
+      "source_type": {"type": "string"},
+      "search_query": {"type": ["string", "null"]},
+      "result_position": {"type": "integer"},
+      "sources_requested": {"type": "integer", "description": "Present on the final SUMMARY record."}
+    },
+    "additionalProperties": true
+  },
+  "views": {
+    "publications": {
+      "title": "Publications",
+      "transformation": {
+        "fields": ["title", "authors", "publication", "year", "cited_by_count", "versions_count", "source", "url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {"label": "Title", "format": "text"},
+          "authors": {"label": "Authors", "format": "array"},
+          "publication": {"label": "Publication", "format": "text"},
+          "year": {"label": "Year", "format": "number"},
+          "cited_by_count": {"label": "Citations", "format": "number"},
+          "versions_count": {"label": "Versions", "format": "number"},
+          "source": {"label": "Query/profile", "format": "text"},
+          "url": {"label": "Open", "format": "link"}
+        }
+      }
+    }
+  }
+}

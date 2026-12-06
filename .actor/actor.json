@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "google-scholar-scraper",
+  "title": "Google Scholar Scraper — Multi-Query Research Intelligence",
+  "description": "Scrape Google Scholar searches and author profiles with proxy rotation, pagination, rich publication metadata, and deduplication.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start",
+    "generatedBy": "GitHub Copilot in VS Code"
+  },
+  "defaultMemoryMbytes": 1024,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 4096,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "changelog": "./CHANGELOG.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

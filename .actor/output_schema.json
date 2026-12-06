@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google Scholar Scraper output",
+  "description": "Publications from Google Scholar searches and author profiles.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Scholar publications",
+      "description": "Open the default dataset to export publications as JSON, CSV, or Excel.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
